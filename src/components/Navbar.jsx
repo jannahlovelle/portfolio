@@ -41,9 +41,14 @@ export default function Navbar() {
           {/* Logo */}
           <button
             onClick={() => scrollTo("home")}
-            className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-purple-accent via-blue-accent to-teal-accent bg-clip-text text-transparent hover:opacity-80 transition-opacity flex-shrink-0"
+            className="flex-shrink-0 transition-opacity hover:opacity-80"
+            aria-label="Go to home"
           >
-            JANNAH
+            <img
+              src="/Logo.svg"
+              alt="Jannah logo"
+              className="h-10 w-auto sm:h-12 md:h-14"
+            />
           </button>
 
           {/* Desktop Navigation */}
