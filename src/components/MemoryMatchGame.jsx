@@ -36,15 +36,6 @@ export default function MemoryMatchGame({ onContactClick }) {
   }, []);
 
   useEffect(() => {
-    if (!hasWon || !victorySoundRef.current) return;
-
-    victorySoundRef.current.currentTime = 0;
-    victorySoundRef.current.play().catch(() => {
-      // Ignore autoplay restrictions; the win popup still appears.
-    });
-  }, [hasWon]);
-
-  useEffect(() => {
     if (!firstPick || !secondPick) return undefined;
 
     if (firstPick.id === secondPick.id) {
@@ -53,8 +44,17 @@ export default function MemoryMatchGame({ onContactClick }) {
           card.id === firstPick.id ? { ...card, matched: true } : card,
         );
 
+        // Check the win condition directly inside the click cycle
         if (updatedDeck.every((card) => card.matched)) {
           setHasWon(true);
+
+          // Play the chime immediately in the user interaction thread
+          if (victorySoundRef.current) {
+            victorySoundRef.current.currentTime = 0;
+            victorySoundRef.current.play().catch((err) => {
+              console.error("Audio playback failed:", err);
+            });
+          }
         }
 
         return updatedDeck;
